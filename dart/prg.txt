@@ -1,0 +1,1431 @@
+adding two no
+
+import 'dart:io';
+
+void main() {
+  stdout.write("Enter your first number");
+  String? num1 = stdin.readLineSync();
+
+  stdout.write("Enter your second number");
+  String? num2 = stdin.readLineSync();
+
+  int n1 = int.parse(num2!);
+  int n2 = int.parse(num1!);
+
+  var sum = n1 + n2;
+
+  stdout.writeln("Sum of $num1 + $num2 = $sum");
+}
+
+list
+void main() {
+  List<String> fruits = ['Apple', 'Banana', 'Mango'];
+
+  fruits.add('Orange');
+
+  fruits[1] = 'cherry';
+
+  print("First fruit : ${fruits[0]}");
+
+  print("All Fruits : $fruits ");
+}
+
+map
+void main() {
+  Map<String, int> phoneBook = {"abble": 12345, "banana": 54223};
+
+  phoneBook["mango"] = 65433;
+
+  print("banana number is ${phoneBook['banana']}");
+
+  print("phone Book = $phoneBook");
+}
+
+
+dynamic
+void main() {
+  dynamic myvariable = 10;
+  print("Value: $myvariable variable datatype = ${myvariable.runtimeType}");
+
+  myvariable = "hello Tejas";
+  print("value : $myvariable variable datatype = ${myvariable.runtimeType}");
+}
+
+
+this keyword
+class demo {
+  int x = 100;
+  void display(int x) {
+    print(this.x);
+  }
+}
+
+void main() {
+  demo obj = demo();
+  obj.display(40);
+}
+
+
+
+Async stream
+
+import 'dart:async';
+
+void main() async {
+  Stream<int> countstream(int max) async* {
+    for (int i = 1; i <= max; i++) {
+      await Future.delayed(Duration(seconds: 5));
+      yield i;
+    }
+  }
+
+  final mystream = countstream(3);
+
+  mystream.listen(
+    (data) =>print("data received $data"),
+    onError: (err)=>("Error:$err"),
+    onDone: () => print("stream Closed"),
+  );
+}
+
+
+class Circle {
+  double _radius = 2;
+
+  double get radius => _radius;
+
+  set radius(double value) {
+    if (value > 0) {
+      _radius = value;
+    } else {
+      print("radius must be positive");
+    }
+  }
+}
+  void main() {
+    var myCircle = Circle();
+    print("intial radius :${myCircle.radius}");
+
+    myCircle.radius=65;
+    print("new radius :${myCircle.radius}");
+
+    myCircle.radius=-65;
+    print("new radius after invalid input :${myCircle.radius}");
+  }
+
+
+
+
+broadcast stream
+
+import 'dart:async';
+
+void main() {
+  final Controller = StreamController<String>.broadcast();
+
+  final stream = Controller.stream;
+
+  final subscription1 = stream.listen(
+    (data) => print("listener 1 received : $data"),
+    onError: (err) => print("listener 1 err : $err "),
+    onDone: () => print("Listener 1 stream closed"),
+  );
+
+  final subscription2 = stream.listen(
+    (data) => print("listener 2 received $data"),
+    onError: (err) => ("listener 2 err $err"),
+    onDone: () => print("Listener 2 stream closed"),
+  );
+
+  Controller.sink.add("hello");
+  Controller.sink.add("world");
+  Controller.close();
+}
+
+abstraction
+import 'dart:io';
+
+abstract class human {
+  Eye();
+}
+
+class male extends human {
+  @override
+  Eye() {
+    print("for watching");
+  }
+}
+
+class female extends human {
+  @override
+  Eye() {
+    print("for cooking");
+  }
+}
+
+void main() {
+  male obj = male();
+  obj.Eye();
+  female obj1 = female();
+  obj1.Eye();
+}
+
+vehicleabstraction
+abstract class Vehicle {
+  String make;
+  String model;
+
+  Vehicle(this.make, this.model);
+
+  void startEngine();
+
+  void displayInfo() {
+    print("Vehicle: $make $model");
+  }
+}
+
+class Car extends Vehicle {
+  int numberOfDoors;
+
+  Car(String make, String model, this.numberOfDoors)
+      : super(make, model);
+
+  @override
+  void startEngine() {
+    print("Car starts with a smooth turn of a key");
+  }
+
+  @override
+  void displayInfo() {
+    super.displayInfo();
+    print("Doors: $numberOfDoors");
+  }
+}
+
+class Motorcycle extends Vehicle {
+  bool hasSideCar;
+
+  Motorcycle(String make, String model, this.hasSideCar)
+      : super(make, model);
+
+  @override
+  void startEngine() {
+    print("Motorcycle engine starts with a roar");
+  }
+
+  @override
+  void displayInfo() {
+    super.displayInfo();
+    print("Has sidecar: $hasSideCar");
+  }
+}
+
+void main() {
+  List<Vehicle> vehicles = [
+    Car('Toyota', 'Celica', 4),
+    Motorcycle('Harley', 'Sportster', false),
+    Car('BMW', 'M4', 2),
+  ];
+
+  for (var vehicle in vehicles) {
+    vehicle.displayInfo();
+    vehicle.startEngine();
+    print("-" * 20);
+  }
+}
+
+
+
+
+
+
+UI design
+Main.dart
+
+import 'package:flutter/material.dart';
+import 'homepage.dart'; // Make sure to import your homepage file
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomePage(),
+    ); // MaterialApp
+  }
+}
+
+homepage.dart
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomePage(),
+    ); // MaterialApp
+  }
+}
+
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    // Internet image list
+    final List<String> imageUrls = [
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUYHSggGBolGxUVITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/",
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUYHSggGBolGxUVITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/",
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUYHSggGBolGxUVITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/",
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUYHSggGBolGxUVITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/",
+      "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxISEhUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUYHSggGBolGxUVITEhJSkrLi4uGB8zODMtNygtLisBCgoKDg0OGhAQGy0lICUtLSstLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTYhFxD-8lVEyfUF6LZFQ9VXQSbcVEVpDx1AQ&s",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQC9L21xN-Qoh9TXe4lAg4dkYq-qddO28EQYw&s",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYqxBnJGMI18XLE9YzlzMtPLEr56K_PsIm1Q&s",
+    ];
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFEDE7F6),
+      appBar: AppBar(
+        title: const Text("Hotel App"),
+        backgroundColor: const Color(0xFF673AB7),
+      ), // AppBar
+      body: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Search Bar
+            TextField(
+              decoration: InputDecoration(
+                hintText: "Search here",
+                prefixIcon: const Icon(Icons.search),
+                filled: true,
+                fillColor: Colors.white,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ), // OutlineInputBorder
+              ), // InputDecoration
+            ), // TextField
+
+            const SizedBox(height: 16),
+
+            // Offers
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: const [
+                OfferButton(text: "Diwali Offer"),
+                OfferButton(text: "Xmas Bonanza"),
+                OfferButton(text: "Holi"),
+              ],
+            ), // Row
+
+            const SizedBox(height: 20),
+
+            const Text(
+              "All Places",
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ), // Text
+
+            const SizedBox(height: 10),
+
+            // Network Image Grid
+            Expanded(
+              child: GridView.builder(
+                itemCount: imageUrls.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 4,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                ), // SliverGridDelegateWithFixedCrossAxisCount
+                itemBuilder: (context, index) {
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(12),
+                    child: Image.network(
+                      imageUrls[index],
+                      fit: BoxFit.cover,
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) return child;
+                        return const Center(
+                          child: CircularProgressIndicator(),
+                        ); // Center
+                      },
+                    ), // Image.network
+                  ); // ClipRRect
+                },
+              ), // GridView.builder
+            ), // Expanded
+          ],
+        ), // Column
+      ), // Padding
+    ); // Scaffold
+  }
+}
+
+// Offer Button Widget
+class OfferButton extends StatelessWidget {
+  final String text;
+  const OfferButton({super.key, required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: const Color(0xFF673AB7),
+        borderRadius: BorderRadius.circular(10),
+      ), // BoxDecoration
+      child: Text(
+        text,
+        style: const TextStyle(color: Colors.white),
+      ), // Text
+    ); // Container
+  }
+}
+
+
+
+
+
+Transition app
+
+Addpage.dart
+
+import 'package:flutter/material.dart';
+import 'package:flutter_application_transaction/moneyController.dart';
+import 'package:get/get.dart';
+
+class Addpage extends StatelessWidget {
+  const Addpage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Moneycontroller moneyController = Get.put(Moneycontroller());
+
+    return Scaffold(
+      backgroundColor: Colors.purple.shade50,
+      appBar: AppBar(
+        title: const Text("Add Transaction"),
+        backgroundColor: Colors.purple.shade100,
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+
+              child: Obx(() => DropdownButton<String>(
+                    value: moneyController.TransactionType.value,
+                    items: const [
+                      DropdownMenuItem(
+                        child: Text("Income"),
+                        value: "Income",
+                      ),
+                      DropdownMenuItem(
+                        child: Text("Expense"),
+                        value: "Expense",
+                      ),
+                    ],
+                    onChanged: (value) {
+                      print(value);
+                      moneyController.TransactionType.value = value!;
+                    },
+                  )),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Amount
+            SizedBox(
+              width: double.infinity,
+              child: TextFormField(
+                controller: moneyController.amountController,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  labelText: "Amount",
+                  prefixIcon: const Icon(Icons.attach_money),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            // Title
+            SizedBox(
+              width: double.infinity,
+              child: TextFormField(
+                controller: moneyController.titleController,
+                decoration: InputDecoration(
+                  filled: true,
+                  fillColor: Colors.white,
+                  labelText: "Title",
+                  prefixIcon: const Icon(Icons.title),
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 15),
+
+            TextFormField(
+              controller: moneyController.noteController,
+              keyboardType: TextInputType.text,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+                hintText: "Note",
+                prefixIcon: const Icon(Icons.note),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            // Button
+            Center(
+              child: SizedBox(
+                width: 250,
+                height: 50,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.purple.shade200,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  ),
+                  onPressed: () {
+                    moneyController.addTransaction();
+                  },
+                  child: const Text(
+                    "Add Transaction",
+                    style: TextStyle(fontSize: 16),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+homepage.dart
+
+import 'package:flutter/material.dart';
+import 'addpage.dart';
+import 'moneyController.dart';
+import 'package:get/get.dart';
+
+class Homepage extends StatelessWidget {
+  const Homepage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Moneycontroller moneycontroller=Get.put(Moneycontroller());
+    return Scaffold(
+      backgroundColor: Colors.deepPurple.shade200,
+
+      appBar: AppBar(
+        centerTitle: true,
+        backgroundColor: Colors.deepPurple,
+        title: const Text(
+          'Money Manager',
+          style: TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
+      ),
+
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        Get.to(Addpage());
+      },child: Icon(Icons.add),),
+
+      body: Padding(
+        padding: const EdgeInsets.all(10),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(30),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Column(
+                      children: [
+                        Text("Available Balance"),
+                        Obx(()=>Text("Rs. ${moneycontroller.availableBalance.value} "),),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            SizedBox(height: 20),
+
+            Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.green,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.arrow_downward,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(width: 20),
+
+                        Column(
+                          children: [Text("Income"), Obx(()=>Text("Rs. ${moneycontroller.incomeBalance.value}",))],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                SizedBox(width: 20),
+
+                Expanded(
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          padding: EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Center(
+                            child: Icon(
+                              Icons.arrow_upward,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(width: 20),
+
+                        Column(
+                          children: [Text("Expense"), Obx(()=>Text("Rs. ${moneycontroller.expenseBalance.value}",))],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+
+            SizedBox(height: 20),
+            Row(children: [Text("Recent Transactions")]),
+            SizedBox(height: 20),
+
+            Expanded(
+              child:Obx(()=> ListView.builder(
+                itemCount: moneycontroller.transactions.value.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 10),
+                    //height:70,
+                    decoration: BoxDecoration(
+                      // color: Colors.deepPurple.shade300,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              width: 70,
+                              height: 70,
+                              decoration: BoxDecoration(
+                                color: Colors.deepPurple.shade300,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              padding: EdgeInsets.all(10),
+                              child: Center(
+                                child: Icon(
+                                  Icons.receipt,
+                                  color: Colors.deepPurple.shade400,
+                                  size: 35,
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 20),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  moneycontroller.transactions.value[index].title!,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text( moneycontroller.transactions.value[index].note!,),
+                              ],
+                            ),
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Text(moneycontroller.transactions.value[index].transactionType==
+                                            "Expense"?"-": "+",
+                                            style: TextStyle(fontSize: 18,
+                                            color: moneycontroller.transactions.value[index].transactionType==
+                                            "Expense"?Colors.red: Colors.green,),),
+                            
+                            Icon(Icons.currency_rupee, 
+                            color: moneycontroller.transactions.value[index].transactionType==
+                                            "Expense"?Colors.red: Colors.green,),
+                            Text(
+                               moneycontroller.transactions.value[index].amount.toString(),
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.bold,
+                                color: moneycontroller.transactions.value[index].transactionType==
+                                            "Expense"?Colors.red: Colors.green,),
+                              ),
+                            
+                          ],
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+Main.dart
+import 'package:flutter/material.dart';
+import 'package:flutter_application_transaction/Homepage.dart';
+import 'package:get/get.dart';
+
+void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+      
+      home: Homepage(),
+    );
+  }
+}
+
+
+moneyController.dart
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:flutter_application_transaction/transactionModel.dart';
+
+class Moneycontroller extends GetxController {
+
+  TextEditingController titleController = TextEditingController();
+  TextEditingController amountController = TextEditingController();
+  TextEditingController noteController = TextEditingController();
+
+  RxString TransactionType = "Expense".obs;
+  RxInt availableBalance = 0.obs;
+  RxInt incomeBalance = 0.obs;
+  RxInt expenseBalance = 0.obs;
+  RxList<Transactionmodel> transactions = <Transactionmodel>[].obs;
+
+  void addTransaction(){
+    final int? amount = int.tryParse(amountController.text);
+    if(amount == null || titleController.text.isEmpty ){
+      print("Invalid Input");
+      return;
+    }
+    final newTransaction = Transactionmodel(
+      id:DateTime.now().toIso8601String(),
+      amount:amount,
+      title: titleController.text,
+      note: noteController.text,
+      transactionType : TransactionType.value,
+    );
+
+    if (TransactionType.value == "Expense") {
+      expenseBalance.value += amount;
+      availableBalance.value -= amount;
+      
+    }
+    else{
+      incomeBalance.value += amount;
+      availableBalance.value += amount;
+    }
+    transactions.add(newTransaction);
+    
+    titleController.clear();
+    noteController.clear();
+    amountController.clear();
+
+    print("--------transaction added --------------");
+
+  }
+
+  void printData(){
+    print(transactions[0].title);
+  }
+}
+
+
+
+Transaction model.dart
+
+class Transactionmodel {
+
+  String? id;
+  String? title;
+  int? amount;
+  String?note;
+  String?transactionType;
+
+  Transactionmodel({this.id,this.title,this.amount,this.note,this.transactionType});
+
+  Transactionmodel.fromJson(Map<String,dynamic> json){
+    if(json["id"] is String){
+      id = json["id"];
+    }
+
+    if(json["title"] is String){
+      title= json["title"];
+    }
+
+    if(json["amount"] is String){
+      amount= json["amount"];
+    }
+
+    if(json["note"] is String){
+      note= json["note"];
+    }
+
+    if(json["transactionType"] is String){
+      transactionType= json["transactionType"];
+    }
+  }
+
+
+  static List<Transactionmodel> fromList (List<Map<String,dynamic>> list){
+    return list.map(Transactionmodel.fromJson).toList();
+  }
+
+
+  Map<String , dynamic> toJson(){
+      final Map<String,dynamic> _data = <String, dynamic>{};
+
+      _data["id"]=id;
+      _data["title"]=title;
+      _data["amount"]=amount;
+      _data["note"]=note;
+      _data["transactionType"]=transactionType;
+      return _data;
+  } 
+}
+
+
+
+
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      // Allows anyone to read and write for the next 30 days.
+      // Make sure to change this before releasing your app!
+      allow read, write: if request.time < timestamp.date(2026, 5, 19); 
+    }
+  }
+}
+
+
+flutter pub add firebase_auth
+
+flutterfire configure
+
+npm install -g firebase-tools
+Firebase login (no, yes)
+Firebase logout
+Create flutter project
+
+dart pub global activate flutterfire_cli
+flutterfire configure --project=firebase-project-ccaf8
+Unselect ios, masOs
+( git required )
+Pubspec.yaml
+Add dependency after 
+cupertino_icons: ^1.0.8
+firebase_core: ^1.16.0
+
+dart pub global activate flutterfire_cli
+flutterfire configure --project=flutter-pro-1-2a1a1
+
+
+
+firebase_options.dart
+
+// File generated by FlutterFire CLI.
+// ignore_for_file: type=lint
+import 'package:firebase_core/firebase_core.dart' show FirebaseOptions;
+import 'package:flutter/foundation.dart'
+    show defaultTargetPlatform, kIsWeb, TargetPlatform;
+
+/// Default [FirebaseOptions] for use with your Firebase apps.
+///
+/// Example:
+/// ```dart
+/// import 'firebase_options.dart';
+/// // ...
+/// await Firebase.initializeApp(
+///   options: DefaultFirebaseOptions.currentPlatform,
+/// );
+/// ```
+class DefaultFirebaseOptions {
+  static FirebaseOptions get currentPlatform {
+    if (kIsWeb) {
+      return web;
+    }
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return android;
+      case TargetPlatform.iOS:
+        return ios;
+      case TargetPlatform.macOS:
+        return macos;
+      case TargetPlatform.windows:
+        return windows;
+      case TargetPlatform.linux:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions have not been configured for linux - '
+          'you can reconfigure this by running the FlutterFire CLI again.',
+        );
+      default:
+        throw UnsupportedError(
+          'DefaultFirebaseOptions are not supported for this platform.',
+        );
+    }
+  }
+
+  static const FirebaseOptions web = FirebaseOptions(
+    apiKey: 'AIzaSyDuiuCyO5bP_9kaGdXpYI1wFTyP7NZKV5E',
+    appId: '1:150918549822:web:986fd144ee65b681f95c6f',
+    messagingSenderId: '150918549822',
+    projectId: 'prg2305039',
+    authDomain: 'prg2305039.firebaseapp.com',
+    storageBucket: 'prg2305039.firebasestorage.app',
+  );
+
+  static const FirebaseOptions android = FirebaseOptions(
+    apiKey: 'AIzaSyDXsY4nujmH1b-ARNvQelg2ek-Jh9jmN6E',
+    appId: '1:150918549822:android:f84717fda251cf87f95c6f',
+    messagingSenderId: '150918549822',
+    projectId: 'prg2305039',
+    storageBucket: 'prg2305039.firebasestorage.app',
+  );
+
+  static const FirebaseOptions windows = FirebaseOptions(
+    apiKey: 'AIzaSyDuiuCyO5bP_9kaGdXpYI1wFTyP7NZKV5E',
+    appId: '1:150918549822:web:3b1547051874d484f95c6f',
+    messagingSenderId: '150918549822',
+    projectId: 'prg2305039',
+    authDomain: 'prg2305039.firebaseapp.com',
+    storageBucket: 'prg2305039.firebasestorage.app',
+  );
+
+  static const FirebaseOptions macos = FirebaseOptions(
+    apiKey: 'AIzaSyD7OWXSiX8O5D6C_0M8tcTRVtUavqeRCjc',
+    appId: '1:150918549822:ios:d9551411c780a563f95c6f',
+    messagingSenderId: '150918549822',
+    projectId: 'prg2305039',
+    storageBucket: 'prg2305039.firebasestorage.app',
+    iosBundleId: 'com.example.flutterFirebase',
+  );
+
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyD7OWXSiX8O5D6C_0M8tcTRVtUavqeRCjc',
+    appId: '1:150918549822:ios:d9551411c780a563f95c6f',
+    messagingSenderId: '150918549822',
+    projectId: 'prg2305039',
+    storageBucket: 'prg2305039.firebasestorage.app',
+    iosBundleId: 'com.example.flutterFirebase',
+  );
+
+}
+
+
+homepage.dart
+
+
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+
+class Homepage extends StatefulWidget {
+  const Homepage({super.key});
+
+  @override
+  State<Homepage> createState() => _HomepageState();
+}
+
+class _HomepageState extends State<Homepage> {
+  @override
+   Widget build(BuildContext context) {
+    TextEditingController firstNameController = TextEditingController();
+    TextEditingController lastNameController = TextEditingController();
+
+    void insert_func() {
+      String firstName = firstNameController.text.trim();
+      String lastName = lastNameController.text.trim();
+
+      firstNameController.clear();
+      lastNameController.clear();
+
+      if (firstName != "" && lastName != "") {
+        Map<String, dynamic> newUserData = {
+          "firstName": firstName,
+          "lastName": lastName,
+        };
+
+        //to add record or document into users collection
+        FirebaseFirestore.instance.collection("users").add(newUserData);
+
+        ScaffoldMessenger.of(context).showSnackBar(
+                 const SnackBar(content: Text("Data saved"))
+                 );
+        print("New user inserted/saved");
+      } 
+      else {
+            print("please fill all the details");
+      }
+    }
+
+    return Scaffold(
+      backgroundColor: Colors.deepPurple,
+
+      appBar: AppBar(automaticallyImplyLeading: false, title: Text("Home")),
+
+      body: Column(
+        children: [
+          SizedBox(height: 20),
+          TextField(
+            controller: firstNameController,
+            decoration: InputDecoration(
+              fillColor: Colors.white,
+              filled: true,
+              hintText: "firstName",
+            ),
+          ),
+
+          SizedBox(height: 20),
+
+          TextField(
+            controller: lastNameController,
+            decoration: InputDecoration(
+              fillColor: Colors.white,
+              filled: true,
+              hintText: "lastName",
+            ),
+          ),
+
+          SizedBox(height: 20),
+
+          ElevatedButton(
+            child: Text("insert / save"),
+            onPressed: () {
+              insert_func();
+            },
+          ),
+          /*
+          SizedBox(height: 20),
+          StreamBuilder<QuerySnapshot>(
+            stream: FirebaseFirestore.instance.collection("users").snapshots(),
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.active) {
+                if (snapshot.hasData && snapshot.data != null) {
+                  return Expanded(
+                    child: ListView.builder(
+                      itemCount: snapshot.data!.docs.length,
+                      itemBuilder: (context, index) {
+                        Map<String, dynamic> usermap =
+                            snapshot.data!.docs[index].data()
+                                as Map<String, dynamic>;
+
+                        return Container(
+                          margin:EdgeInsets.all(10),
+                            padding:EdgeInsets.all(10),
+                            color: const Color.fromARGB(255, 111, 148, 234),
+                            child:
+                        ListTile(
+                          title: Text(usermap["firstName"]),
+                          subtitle: Text(usermap["lastName"]),
+                        ),);
+                      },
+                    ),
+                  );
+                } else {
+                  return Text("no data");
+                }
+              } else {
+                return Center(child: CircularProgressIndicator());
+              }
+            },
+          ),
+          */
+        ],
+      ),
+    );
+  }
+}
+
+
+login.dart
+
+import 'package:flutter_firebase/homepage.dart';
+import 'package:flutter_firebase/signup.dart';
+import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+
+class Login extends StatefulWidget {
+  const Login({super.key});
+
+  @override
+  State<Login> createState() => _LoginState();
+}
+
+class _LoginState extends State<Login> {
+
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passWordController = TextEditingController();
+
+  void login_func() async {
+
+    String email = emailController.text.trim();
+    String password = passWordController.text.trim();
+
+    if (email == "" || password == "") {
+      print("please fill all the details");
+    } 
+    else {
+      try {
+
+        UserCredential userCredential = await FirebaseAuth.instance
+            .signInWithEmailAndPassword(
+                email: email,
+                password: password);
+
+        if (userCredential.user != null) {
+
+          Navigator.popUntil(context, (route) => route.isFirst);
+
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const Homepage()));
+        }
+
+      } on FirebaseAuthException catch (ex) {
+        print(ex.code.toString());
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Login Page"),
+      ),
+
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  hintText: "Email",
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              TextField(
+                controller: passWordController,
+                decoration: const InputDecoration(
+                  hintText: "Password",
+                ),
+                obscureText: true,
+              ),
+
+              const SizedBox(height: 30),
+
+              ElevatedButton(
+                onPressed: () {
+                  login_func();
+                },
+                child: const Text("Login"),
+              ),
+
+              const SizedBox(height: 20),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Don't have an account? "),
+
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const Signup()));
+                    },
+                    child: const Text(
+                      "Signup",
+                      style: TextStyle(
+                        color: Colors.blue,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  )
+                ],
+              )
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+Main.dart
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_firebase/login.dart';
+import 'package:get/get.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter_firebase/firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  runApp(const MyApp());
+
+  // Map<String,dynamic> newUserData = {
+  //   "firstName" : "Tom",
+  //   "lastName" : "D'Cruz"
+  // };
+
+  // await FirebaseFirestore.instance.collection("users").add(newUserData);
+  // print("new user Inserted/save");
+
+
+  await FirebaseFirestore.instance.collection("users").doc("cXyIp6e8UH1lTK5pJzic").delete();
+  print("document deleted");
+
+  QuerySnapshot snapshot = await FirebaseFirestore.instance.collection("users").get();
+      for(var doc in snapshot.docs){
+        print(doc.data().toString());
+      }
+
+}
+ 
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const GetMaterialApp(
+      debugShowCheckedModeBanner: false,
+
+      home: Login(),
+
+
+     
+
+
+    );
+  }
+}
+
+
+
+Signup.dart
+
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/material.dart';
+
+class Signup extends StatefulWidget {
+  const Signup({super.key});
+
+  @override
+  State<Signup> createState() => _SignupState();
+}
+
+class _SignupState extends State<Signup> {
+  TextEditingController emailController = TextEditingController();
+  TextEditingController passwordController = TextEditingController();
+  TextEditingController cPasswordController = TextEditingController();
+
+  void createAccount() async {
+    String email = emailController.text.trim();
+    String password = passwordController.text.trim();
+    String cpassword = cPasswordController.text.trim();
+
+    if(email == "" || password == "" || cpassword== ""){
+      print("please fill all the details");
+    }
+
+    else if(password != cpassword){
+      print("passwords do not match");
+    }
+
+    else{
+      try{
+        UserCredential userCredential = await FirebaseAuth.instance
+            .createUserWithEmailAndPassword(email: email, password: password);
+        print("user created");
+        if(userCredential.user!=null){
+          Navigator.pop(context);
+        }
+      }on FirebaseAuthException catch(ex){
+        print(ex.code.toString());
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text("Create an account")),
+
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+
+              TextField(
+                controller: emailController,
+                decoration: const InputDecoration(
+                  hintText: "Email",
+                ),
+              ),
+
+              const SizedBox(height: 20),
+
+              TextField(
+                controller: passwordController,
+                decoration: const InputDecoration(
+                  hintText: "Password",
+                ),
+                obscureText: true,
+              ),
+
+              const SizedBox(height: 20),
+
+              TextField(
+                controller: cPasswordController,
+                decoration: const InputDecoration(
+                  hintText: "Confirm Password",
+                ),
+                obscureText: true,
+              ),
+
+              const SizedBox(height: 30),
+
+              ElevatedButton(
+                onPressed: (){
+                  createAccount();
+                },
+                child: const Text("Signup"),
+              )
+
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
